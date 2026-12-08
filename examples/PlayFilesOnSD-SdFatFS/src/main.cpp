@@ -49,6 +49,7 @@
     SPIClass SD_SPI(VSPI);  // GPIOs: MOSI=23, CLK=18, MISO=19, CS=5
 #endif
 
+void logRam();
 Audio audio;
 SdFatPlayList plist;
 bool playNextFile(int offset = 1);
@@ -66,6 +67,9 @@ int subdirLevels = 10;      // subdirLevels = 0 : add only files from dir to pla
 void my_audio_info(Audio::msg_t m) {
     Serial.printf("%s: %s\n", m.s, m.msg);
     if ( m.e == Audio::evt_eof ) f_eof = true;
+    if ( m.e == Audio::evt_info ) {
+        if (strncmp("Audio-Data-Start", m.msg, 16) == 0) logRam();
+    }
 }
 
 /**************************************************/
@@ -84,7 +88,7 @@ void setup() {
     // new with V3.4.2
     Audio::audio_info_callback = my_audio_info;
     
-    plist.setFileFilter( {"mp3", "ogg", "wav"} );   // optional list consist of the  extensions of files to be considered for the playlist. Empty list = all file types 
+    plist.setFileFilter( {"mp3", "ogg", "wav", "aac", "flac", "m4a", "opus", "mp4"} );   // optional list consist of the  extensions of files to be considered for the playlist. Empty list = all file types 
     uint32_t start = millis();
     uint32_t end = start;
     plist.createPlayList(dir, subdirLevels);
@@ -124,7 +128,7 @@ void loop() {
             s += Serial.readString();
                 offset = s.toInt();
         }                       
-        if ( !(c == '<' || c == '>') ) {    
+        if ( !(c == '<' || c == '>') ) { 
             audio.stopSong();
             f_eof = true;
         }
@@ -164,6 +168,10 @@ bool playNextFile(int offset) {
     return false;
 }
 
+void logRam() {
+    log_i("Heap free: %d,PSRAM used: %d, free: %d",    
+        ESP.getFreeHeap(), ESP.getPsramSize() - ESP.getFreePsram(), ESP.getFreePsram());
+} 
 
 // obsolet with V3.4.2
 // optional

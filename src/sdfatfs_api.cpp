@@ -1,4 +1,4 @@
-#include "sdfat_api.h"
+#include "sdfatfs_api.h"
 
 oflag_t _convert_access_mode_to_flag(const char *mode) {
     static oflag_t modes[6] = {

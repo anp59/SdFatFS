@@ -1,4 +1,5 @@
 #pragma once
+
 #include <string.h>
 
 /*
@@ -16,7 +17,9 @@
 class PathAnalyze
 {
 public:
-    PathAnalyze() : temp(nullptr) {}
+    PathAnalyze() : temp(nullptr) , chr_readed(0), pos_slash(0), dir_path(false), status(false) {}
+    PathAnalyze(const PathAnalyze&) = delete;
+    PathAnalyze& operator=(const PathAnalyze&) = delete;
 
     bool analyze(const char* path, const char* base = "", bool isdirbase = false) {
         unsigned int i = 0;  // index in temp
