@@ -1,6 +1,6 @@
 {
   "name": "SdFatFS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "C++ wrapper for Bill Greimans SdFat library that implements the standard fs::FS interface of the ESP32 Arduino Core",
   "keywords": [
     "SdFat", "fs::FS", "esp32"
