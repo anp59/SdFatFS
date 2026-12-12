@@ -18,16 +18,15 @@
         Space bar -> next song
         Enter/Return key -> repeat current song
         Entering a decimal number -> set offset to next song (positive value: forwards - negative value: backwards)
-        '<' Volume down
+        '<' Volume down234
         '>' Volume up
 
     Note: As when using the SD library, the SD card must be operated with SdFatFS via SPI. 
-    When using the YB-ESP32-S3-AMP board from yellobyte 
-    (https://github.com/yellobyte/ESP32-DevBoards-Getting-Started/tree/main/boards/YB-ESP32-S3-AMP)
+    When using the YB-ESP32-S3-AMP board from yellobyte  (https://github.com/yellobyte/YB-ESP32-S3-AMP)
     the solder bridge SD_CS must be closed [default].
 
-    Last updated 2025-07-26, anp59
-    Example was tested with the last lib versions
+    Last updated 2026-12-11, anp59
+    Example was tested with the last lib versions and ESP32 Arduino 4.0.0
 */
 
 #include <Arduino.h>
@@ -54,8 +53,8 @@ Audio audio;
 SdFatPlayList plist;
 bool playNextFile(int offset = 1);
 bool f_eof = true;
-const uint8_t volume_steps = 21;
-const uint8_t default_volume = 3;
+constexpr uint8_t volume_steps = 21;
+constexpr uint8_t default_volume = 10;
 
 const char *dir = "/";      // root dir for the playlist
 int subdirLevels = 10;      // subdirLevels = 0 : add only files from dir to playlist. 
@@ -74,8 +73,8 @@ void my_audio_info(Audio::msg_t m) {
 
 /**************************************************/
 void setup() {
-    Serial.begin(115200);
-    // SPI CLK 50 MHZ was successfully tested with the YB-ESP32-S3 AMP board from yellobyte. If problems occur, the CLK frequency should be reduced to 25 or 16 MHz.
+    Serial.begin(MONITOR_SPEED);
+    // SPI CLK 50 MHZ was successfully tested with the YB-ESP32-S3 AMP board from yellobyte. If problems occur, the CLK frequency should be reduced down to 25 or 16 MHz.
     if ( !SDF.begin(SdSpiConfig(SS, DEDICATED_SPI, SD_SCK_MHZ(50), &SD_SPI)) ) {
         log_e("Card Mount failed!");
         return;
@@ -102,7 +101,7 @@ void setup() {
     //Serial.printf(
     log_i(
 "\n\n\
-Read %d dirs with %d files in %lu ms.\n\
+Playlist created: %d directories with a total of %d files in %lu ms\n\
 Playlist navigation:\n\
     Space -> next song\n\
     Enter -> repeat current song\n\
@@ -173,15 +172,4 @@ void logRam() {
         ESP.getFreeHeap(), ESP.getPsramSize() - ESP.getFreePsram(), ESP.getFreePsram());
 } 
 
-// obsolet with V3.4.2
-// optional
-void audio_info(const char *info) {
-    Serial.print("info        "); Serial.println(info);
-}
-// void audio_id3data(const char *info) {  //id3 metadata
-//     Serial.print("id3data     ");Serial.println(info);
-// }
-void audio_eof_mp3(const char *info) {  //end of file
-    Serial.print("eof_mp3     ");Serial.println(info);
-    f_eof = true;
-}
+
