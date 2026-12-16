@@ -51,6 +51,21 @@ Ergebnisse mit einer Sandisc Extreme PLUS SDCard, 32GB (3) A1:
 * Beim Lesen und Schreiben einer 1 MB großen Datei wurden mit SdFatFS 1117 ms / 3561 ms erreicht, mit SD  waren es 2373 ms / 6042 ms
   
 <br>
+
+Das **Beispiel SDPlayer_SdFatFS** (PlatformIO) zeigt die Verwendung von SdFatFS mit der bekannten Bibliothek [`ESP32-audioI2S Bibliothek`](https://github.com/schreibfaul1/ESP32-audioI2S) von Schreibfaul1.
+Hier wird  das Objekt SDF an die Methode connectToSD als Argument des Typs fs::FS übergeben und damit innerhalb der ESP32-audioI2S Bibliothek die SdFat genutzt.
+
+Das Beispiel implementiert das Grundgerüst eines einfachen SD-Players, der das native SdFat Interface über SdFatFS nutzt.
+Damit bietet der Player im /lib Verzeichnis folgende Funktionen:
+* Aufbau einer internen Liste (Playlist) mit den Musikdateien der SD-Karte. 
+* Die Wiedergabe der Titel erfolgt dann automatisch in der Reihenfolge oder zufällig.
+* Der für die zufällige Wiedergabe verwendete Shuffle-Algorithmus stellt sicher, dass keine Wiederholungen einzelner Titel der Liste je Durchlauf auftreten.
+* Durch Eingaben über den seriellen Monitor kann innerhalb aller Titel der Liste beliebig navigiert werden. Ein Verzeichnismodus erlaubt die gleiche Navigation innerhalb aller Verzeichnisse der Playlist(siehe Kommentare in main.cpp).
+
+Durch die Verwendung von sogenannten Verzeichnis-Indizes (uint16_t Werte) anstelle von Pfad- oder Dateinamen reduziert sich der Speicherbedarf für die Playlist erheblich. In der vorliegenden Lösung wird jeder  Verzeichnsspfad jedoch einmal als String gespeichert. Die Ermittlung des vollständigen Dateipfads für die Audio-Bibliothek erfolgt erst bei Widergabe. 
+Mit der SD-Karte des Autors  betrug der Zeitbedarf für den Aufbau der Playlist nur 311 ms bei 54 Verzeichnissen mit insgesamt 1098 Musikdateien.
+
+<br>
 <br>
  
 ### 🇬🇧 English <a name="english"></a>
@@ -101,4 +116,19 @@ Results with a Sandisc Extreme PLUS SDCard, 32GB (3) A1:
 * With SdFatFS, the `listDir()` function took 612 ms for 754 files in 30 directories; with SD, it took 20,975 ms. The display of filenames on the monitor was disabled for this test (PRINT_FNAMES = 0).
 * When reading and writing a 1 MB file, SdFatFS took 1117 ms / 3561 ms, while SD took ,373 ms / 6042 ms.
 
+<br>
+
+The **example SDPlayer_SdFatFS** (PlatformIO) demonstrates how to use SdFatFS with the well-known [`ESP32-audioI2S Lib`](https://github.com/schreibfaul1/ESP32-audioI2S) by Schreibfaul1.
+
+Here, the SDF object is passed to the connectToSD() method as an argument of type fs::FS, thereby utilizing SdFat within the ESP32-audioI2S library.
+
+The example implements the basic framework of a simple SD player that uses the native SdFat interface via SdFatFS.
+The player in the /lib directory offers the following functions:
+* Creation of an internal list (playlist) containing the music files on the SD card.
+* Tracks are then played automatically in order or at random.
+* The shuffle algorithm used for random playback ensures that no individual track in the list is repeated during any single playback cycle.
+* By entering commands via the serial monitor, you can navigate freely among all tracks in the list. A directory mode allows the same navigation within all directories of the playlist (see comments in main.cpp).
+
+By storing so-called directory indices (uint16_t values) in the list instead of path or file names, the memory requirements for the playlist are significantly reduced. In the current solution, however, each directory path is stored once as a string. The complete file path for the audio library is determined only during playback.
+Using the author’s SD card, the time required to build the playlist was only 311 ms for 54 directories containing a total of 1,098 music files.
 
