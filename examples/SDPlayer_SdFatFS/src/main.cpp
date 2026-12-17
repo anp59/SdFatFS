@@ -20,6 +20,8 @@
         Entering a decimal number -> set offset to next song (positive value: forwards - negative value: backwards)
         '<' Volume down
         '>' Volume up
+        'd' switch directory mode ON/OFF. In dir_mode you can jump to next / previous dirs. Inputs such as navigating the song list
+        'r' switch random mode ON/OFF. In random mode the list will be played shuffled.
 
     Note: As when using the SD library, the SD card must be operated with SdFatFS via SPI.
     When using the YB-ESP32-S3-AMP board from yellobyte  (https://github.com/yellobyte/YB-ESP32-S3-AMP)
@@ -110,6 +112,8 @@ Playlist navigation:\n\
         Space -> first song of next dir\n\
         Enter -> first song of current dir\n\
         Decimal number -> offset to first song of next dir (positive value: dirs forwards - negative value: backwards)\n\
+    'r' sets the random mode ON or OFF\n\
+        In random mode the list will be played shuffled\n\n\
     '<' Volume down\n\
     '>' Volume up\n\n\
 Playlist created: %d directories with a total of %d files in %lu ms\n",
