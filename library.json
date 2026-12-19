@@ -18,7 +18,13 @@
     }
   ],
   "license": "MIT",
-  "dependencies": {},
+  "dependencies": [
+    {
+      "owner": "greiman",
+      "name": "SdFat",
+      "version": "^2.2.3"
+    }
+  ],
   "frameworks": ["arduino"],
   "platforms": "espressif32"
 }
