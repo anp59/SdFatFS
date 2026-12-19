@@ -30,7 +30,7 @@ Hinweis:
 Anders als bei reiner Anwendung der SdFat unterstützt der Wrapper aktuell nur eine SD-Karte, da `sd_obj` in SD_SDFAT als statisches Objekt deklariert ist.
 
 Durch das Einbinden von FS.h über SDFatFS.h steht auch der Datentyp `File` zur Verfügung. 
-Der SdFat-File Typ von `File` wird über das globale Define `-D SDFAT_FILE_TYPE=x` festgelegt (in der Arduino-IDE in der Datei platform.local.txt):
+Der SdFat-File Typ von `File` wird über das globale Define `-D SDFAT_FILE_TYPE=x` festgelegt (als `build_flags` in platformio.ino oder bei Nutzung der Arduino-IDE über eine Datei `build_opt.h` im Sketch-Verzeichnis oder über die Datei `platform.local.txt`):
 * x=1 für File32 (Fat16/Fat32), 
 * x=2 für exFile (exFat) und 
 * x=3 für FsFile (exFat/Fat16/Fat32). 
@@ -96,7 +96,7 @@ Note:
 Unlike when using SdFat directly, the wrapper currently supports only one SD card, since `sd_obj` is declared as a static object in SD_SDFAT.
 
 By including FS.h via SDFatFS.h, the `File` data type is also available.
-The SdFat file type of `File` is set via the global define `-D SDFAT_FILE_TYPE=x` (in the Arduino IDE, in the `platform.local.txt` file):
+The SdFat file type of `File` is set via the global define `-D SDFAT_FILE_TYPE=x` (as `build_flags` in `platformio.ino`, or—if using the Arduino IDE—via a file named `build_opt.h` in the sketch directory or via the file `platform.local.txt`):
 * x=1 for File32 (FAT16/FAT32),
 * x=2 for exFile (exFAT), and
 * x=3 for FsFile (exFAT/FAT16/FAT32).
