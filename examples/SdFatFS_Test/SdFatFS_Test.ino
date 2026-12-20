@@ -38,7 +38,7 @@
  * https://github.com/espressif/arduino-esp32/tree/master/libraries/SD
  */
 #define TEST_SDFATFS 0
-#define PRINT_FNAMES 0
+#define PRINT_FNAMES 0  //
 #include <Arduino.h>
 #include "FS.h"
 #if TEST_SDFATFS
@@ -57,6 +57,7 @@ int miso = -1;
 int mosi = -1;
 int cs = -1;
 */
+
 
 typedef struct {
     uint16_t dcount;    // dirs counter   
@@ -224,6 +225,8 @@ void testFileIO(fs::FS &fs, const char *path) {
   file.close();
 }
 
+
+/*****************************************************************************************/
 void setup() {
   Serial.begin(115200);
 
@@ -236,6 +239,13 @@ void setup() {
     Serial.println("Card Mount Failed");
     return;
   }
+
+  #if TEST_SDFATFS
+    Serial.println("\n------> SD_Test Start mit SDFAT_FS...\n");
+  #else
+    Serial.println("\n------> SD_Test Start mit SD...\n");
+  #endif
+
   uint8_t cardType = SD.cardType();
 
   if (cardType == CARD_NONE) {

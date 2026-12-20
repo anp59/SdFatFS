@@ -1,0 +1,98 @@
+
+Serial Output
+---------------------------------------------------------------------
+
+mit SD       (#define TEST_SDFATFS 0):
+
+		ESP-ROM:esp32s3-20210327
+		Build:Mar 27 2021
+		rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+		SPIWP:0xee
+		mode:DIO, clock div:1
+		load:0x3fce2820,len:0x10cc
+		load:0x403c8700,len:0xc2c
+		load:0x403cb700,len:0x30b0
+		entry 0x403c88b8
+
+		------> SD_Test Start mit SD...
+
+		SD Card Type: SDHC
+		SD Card Size: 30436MB
+		Creating Dir: /mydir
+		Dir created
+		Removing Dir: /mydir
+		Dir removed
+		Listing directory: /
+		Listing directory: /System Volume Information
+		Listing directory: /Für Frauen Ist Das Kein Problem - Zugabe
+		....
+		Listing directory: /Klassik
+		Listing directory: /Klassik 2
+
+		listDir for takes 20994 ms for 754 files in 30 /dirs
+		Writing file: /hello.txt
+		File written
+		Appending to file: /hello.txt
+		Message appended
+		Reading file: /hello.txt
+		Read from file: Hello World!
+		Deleting file: /foo.txt
+		File deleted
+		Renaming file /hello.txt to /foo.txt
+		File renamed
+		Reading file: /foo.txt
+		Read from file: Hello World!
+		1048576 bytes read for 2373 ms
+		1048576 bytes written for 6047 ms
+		Total space: 30419MB
+		Used space: 5581MB
+
+/*******************************************************************/
+
+mit SDFatFS  (#define TEST_SDFATFS 1):
+
+		ESP-ROM:esp32s3-20210327
+		Build:Mar 27 2021
+		rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+		SPIWP:0xee
+		mode:DIO, clock div:1
+		load:0x3fce2820,len:0x10cc
+		load:0x403c8700,len:0xc2c
+		load:0x403cb700,len:0x30b0
+		entry 0x403c88b8
+
+		------> SD_Test Start mit SDFAT_FS...
+
+		SD Card Type: SDHC
+		SD Card Size: 30419MB
+		Creating Dir: /mydir
+		Dir created
+		Removing Dir: /mydir
+		Dir removed
+		Listing directory: /
+		Listing directory: /System Volume Information
+		Listing directory: /Für Frauen Ist Das Kein Problem - Zugabe
+		...
+		Listing directory: /Klassik
+		Listing directory: /Klassik 2
+
+		listDir for takes 613 ms for 754 files in 30 /dirs
+		Writing file: /hello.txt
+		File written
+		Appending to file: /hello.txt
+		Message appended
+		Reading file: /hello.txt
+		Read from file: Hello World!
+		Deleting file: /foo.txt
+		File deleted
+		Renaming file /hello.txt to /foo.txt
+		File renamed
+		Reading file: /foo.txt
+		Read from file: Hello World!
+		1048576 bytes read for 1133 ms
+		1048576 bytes written for 3561 ms
+		Total space: 30419MB
+		Used space: 5582MB
+
+
+
